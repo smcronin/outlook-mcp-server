@@ -361,8 +361,11 @@ def validate_recipients_list(
     return validated_emails if validated_emails else None
 
 
+DEFAULT_INBOX = "scronin@ipcg.com/Inbox"
+
+
 def get_folder_path_safe(folder_name: Optional[str] = None) -> str:
-    """Get safe folder path, defaulting to Inbox if not provided.
+    """Get safe folder path, defaulting to scronin@ipcg.com/Inbox if not provided.
 
     Args:
         folder_name: Folder name to use
@@ -370,7 +373,7 @@ def get_folder_path_safe(folder_name: Optional[str] = None) -> str:
     Returns:
         Safe folder path
     """
-    return folder_name if folder_name else "Inbox"
+    return folder_name if folder_name else DEFAULT_INBOX
 
 
 def validate_cache_available(cache_size: int) -> None:

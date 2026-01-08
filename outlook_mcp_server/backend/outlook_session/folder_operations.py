@@ -70,8 +70,11 @@ class FolderOperations:
 
     def _get_folder_internal(self, folder_name: Optional[str] = None):
         """Internal method to get folder without caching."""
-        # Handle string "null" as well as actual None
-        if not folder_name or folder_name == "null" or folder_name.lower() == "inbox":
+        # Handle string "null" as well as actual None - default to scronin@ipcg.com/Inbox
+        if not folder_name or folder_name == "null":
+            folder_name = "scronin@ipcg.com/Inbox"
+            return self._get_folder_by_name(folder_name)
+        if folder_name.lower() == "inbox":
             folder = self.session_manager.outlook_namespace.GetDefaultFolder(OutlookFolderType.INBOX)
             return folder
         elif folder_name.lower() == "sent items" or folder_name.lower() == "sent":
