@@ -42,6 +42,9 @@ from .unified_search import unified_search
 # Import server search
 from .server_search import server_side_search
 
+# Import global search
+from .global_search import global_search, build_dasl_query
+
 __all__ = [
     # Search functions from modular components
     "search_email_by_subject",
@@ -75,4 +78,6 @@ __all__ = [
     # Search implementations
     "unified_search",
     "server_side_search",
+    "global_search",
+    "build_dasl_query",
 ]

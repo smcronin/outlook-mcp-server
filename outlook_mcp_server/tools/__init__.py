@@ -2,10 +2,11 @@
 
 This package contains all MCP tool definitions organized by functionality:
 - folder_tools: Folder management operations
-- search_tools: Email search functionality  
+- search_tools: Email search functionality
 - viewing_tools: Email viewing and cache management
 - email_operations: Email composition and manipulation
 - batch_operations: Batch email operations
+- calendar_tools: Calendar and meeting operations
 """
 
 from .folder_tools import (
@@ -21,6 +22,7 @@ from .search_tools import (
     search_email_by_sender_name_tool,
     search_email_by_recipient_name_tool,
     search_email_by_body_tool,
+    search_emails_global_tool,
 )
 
 from .viewing_tools import (
@@ -40,33 +42,55 @@ from .email_operations import (
 
 from .batch_operations import batch_forward_email_tool
 
+from .calendar_tools import (
+    list_calendar_events_tool,
+    view_calendar_cache_tool,
+    get_calendar_event_by_number_tool,
+    create_appointment_tool,
+    create_meeting_tool,
+    update_calendar_event_tool,
+    delete_calendar_event_tool,
+    clear_calendar_cache_tool,
+)
+
 __all__ = [
     # Folder tools
     'move_folder_tool',
-    'get_folder_list_tool', 
+    'get_folder_list_tool',
     'create_folder_tool',
     'remove_folder_tool',
-    
+
     # Search tools
     'list_recent_emails_tool',
     'search_email_by_subject_tool',
     'search_email_by_sender_name_tool',
     'search_email_by_recipient_name_tool',
     'search_email_by_body_tool',
-    
+    'search_emails_global_tool',
+
     # Viewing tools
     'view_email_cache_tool',
     'get_email_by_number_tool',
     'load_emails_by_folder_tool',
     'clear_email_cache_tool',
-    
+
     # Email operations
     'reply_to_email_by_number_tool',
     'compose_email_tool',
     'move_email_tool',
     'delete_email_by_number_tool',
     'create_draft_email_tool',
-    
+
     # Batch operations
     'batch_forward_email_tool',
+
+    # Calendar tools
+    'list_calendar_events_tool',
+    'view_calendar_cache_tool',
+    'get_calendar_event_by_number_tool',
+    'create_appointment_tool',
+    'create_meeting_tool',
+    'update_calendar_event_tool',
+    'delete_calendar_event_tool',
+    'clear_calendar_cache_tool',
 ]

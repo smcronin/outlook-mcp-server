@@ -23,6 +23,7 @@ search_email_by_subject = email_search.search_email_by_subject
 search_email_by_sender = email_search.search_email_by_sender
 search_email_by_recipient = email_search.search_email_by_recipient
 search_email_by_body = email_search.search_email_by_body
+global_search = email_search.global_search
 
 
 def list_recent_emails_tool(days: int = 7, folder_name: Optional[str] = None) -> Dict[str, Any]:
@@ -246,3 +247,105 @@ def search_email_by_body_tool(
         folder_name=validated_folder,
         match_all=match_all
     )
+
+
+def search_emails_global_tool(
+    query: Optional[str] = None,
+    scope: str = "all",
+    subject_contains: Optional[str] = None,
+    from_sender: Optional[str] = None,
+    to_recipient: Optional[str] = None,
+    has_attachments: Optional[bool] = None,
+    date_from: Optional[str] = None,
+    date_to: Optional[str] = None,
+    is_unread: Optional[bool] = None,
+    max_results: int = 500,
+) -> Dict[str, Any]:
+    """Search emails across all folders like Outlook's native search bar.
+
+    This powerful search tool mimics Outlook's search bar functionality,
+    allowing searches across all folders with rich filtering capabilities.
+    Unlike other search tools, there is NO 30-day limit - you can search
+    any date range.
+
+    Args:
+        query: Free-text search (searches subject and sender). Example: "patent"
+        scope: Where to search:
+               - "all": Search all folders (default, like Outlook search bar)
+               - "inbox": Search inbox only
+               - "sent_items": Search sent folder only
+               - Or a specific folder path like "user@company.com/Inbox/Projects"
+        subject_contains: Filter by subject containing this text
+        from_sender: Filter by sender name (e.g., "Laxmi", "John Smith")
+        to_recipient: Filter by recipient name
+        has_attachments: True to find only emails WITH attachments,
+                        False to find emails WITHOUT attachments
+        date_from: Start date in YYYY-MM-DD format (e.g., "2024-01-01")
+        date_to: End date in YYYY-MM-DD format (e.g., "2024-12-31")
+        is_unread: True for unread only, False for read only
+        max_results: Maximum emails to return (default: 500)
+
+    Returns:
+        dict: Response containing email count message
+        {
+            "type": "text",
+            "text": "Found X emails (scope=all, from='Laxmi', has_attachments=True). Use 'view_email_cache_tool' to view them."
+        }
+
+    Examples:
+        # Find all emails from Laxmi with attachments (no date limit!)
+        search_emails_global_tool(from_sender="Laxmi", has_attachments=True)
+
+        # Find emails about "Frix draft" from last year
+        search_emails_global_tool(
+            subject_contains="Frix draft",
+            date_from="2024-01-01",
+            date_to="2024-12-31"
+        )
+
+        # Find all unread emails with attachments
+        search_emails_global_tool(has_attachments=True, is_unread=True)
+
+        # Search everything containing "patent"
+        search_emails_global_tool(query="patent", scope="all")
+
+    Note:
+        - This tool searches ALL folders by default (scope="all")
+        - NO 30-day limit - search any date range with date_from/date_to
+        - Uses Outlook's search index for fast results
+        - Results are cached for viewing with view_email_cache_tool
+    """
+    # Validate that at least one search parameter is provided
+    if not any([query, subject_contains, from_sender, to_recipient, has_attachments is not None, is_unread is not None]):
+        if not date_from and not date_to:
+            return {
+                "type": "text",
+                "text": "Please provide at least one search parameter: query, subject_contains, from_sender, to_recipient, has_attachments, is_unread, or a date range (date_from/date_to)."
+            }
+
+    logger.info(f"search_emails_global_tool called with scope={scope}, query={query}, from_sender={from_sender}, has_attachments={has_attachments}")
+
+    try:
+        emails, message = global_search(
+            query=query,
+            scope=scope,
+            subject_contains=subject_contains,
+            from_sender=from_sender,
+            to_recipient=to_recipient,
+            has_attachments=has_attachments,
+            date_from=date_from,
+            date_to=date_to,
+            is_unread=is_unread,
+            max_results=max_results,
+        )
+
+        if "view_email_cache_tool" not in message:
+            message = message + ". Use 'view_email_cache_tool' to view them."
+
+        return {"type": "text", "text": message}
+
+    except Exception as e:
+        logger.error(f"Error in search_emails_global_tool: {e}")
+        import traceback
+        traceback.print_exc()
+        return {"type": "text", "text": f"Error searching emails: {str(e)}"}

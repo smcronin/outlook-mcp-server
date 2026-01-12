@@ -10,29 +10,40 @@ from . import (
     get_folder_list_tool,
     create_folder_tool,
     remove_folder_tool,
-    
+
     # Search tools
     list_recent_emails_tool,
     search_email_by_subject_tool,
     search_email_by_sender_name_tool,
     search_email_by_recipient_name_tool,
     search_email_by_body_tool,
-    
+    search_emails_global_tool,
+
     # Viewing tools
     view_email_cache_tool,
     get_email_by_number_tool,
     load_emails_by_folder_tool,
     clear_email_cache_tool,
-    
+
     # Email operations
     reply_to_email_by_number_tool,
     compose_email_tool,
     move_email_tool,
     delete_email_by_number_tool,
     create_draft_email_tool,
-    
+
     # Batch operations
     batch_forward_email_tool,
+
+    # Calendar tools
+    list_calendar_events_tool,
+    view_calendar_cache_tool,
+    get_calendar_event_by_number_tool,
+    create_appointment_tool,
+    create_meeting_tool,
+    update_calendar_event_tool,
+    delete_calendar_event_tool,
+    clear_calendar_cache_tool,
 )
 
 
@@ -54,6 +65,7 @@ def register_all_tools(mcp_server: FastMCP) -> None:
     mcp_server.tool(search_email_by_sender_name_tool)
     mcp_server.tool(search_email_by_recipient_name_tool)
     mcp_server.tool(search_email_by_body_tool)
+    mcp_server.tool(search_emails_global_tool)
     
     # Viewing tools
     mcp_server.tool(view_email_cache_tool)
@@ -70,3 +82,13 @@ def register_all_tools(mcp_server: FastMCP) -> None:
     
     # Batch operations
     mcp_server.tool(batch_forward_email_tool)
+
+    # Calendar tools
+    mcp_server.tool(list_calendar_events_tool)
+    mcp_server.tool(view_calendar_cache_tool)
+    mcp_server.tool(get_calendar_event_by_number_tool)
+    mcp_server.tool(create_appointment_tool)
+    mcp_server.tool(create_meeting_tool)
+    mcp_server.tool(update_calendar_event_tool)
+    mcp_server.tool(delete_calendar_event_tool)
+    mcp_server.tool(clear_calendar_cache_tool)
